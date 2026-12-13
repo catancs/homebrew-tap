@@ -1,25 +1,25 @@
 class SpendwallDaemon < Formula
   desc "Local-first agent spend firewall"
   homepage "https://github.com/catancs/spendwall"
-  version "0.1.1"
+  version "0.1.2"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/catancs/spendwall/releases/download/v0.1.1/spendwall-daemon-aarch64-apple-darwin.tar.xz"
-      sha256 "57ff8b5825deff1b934ec3f06c21027da5bbe3cdc7f9a8f6c9f634dfd818cf32"
+      url "https://github.com/catancs/spendwall/releases/download/v0.1.2/spendwall-daemon-aarch64-apple-darwin.tar.xz"
+      sha256 "515f38dcaa104e89e882af7e58ba19995fcecd7cc02f14793406bde61a542f25"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/catancs/spendwall/releases/download/v0.1.1/spendwall-daemon-x86_64-apple-darwin.tar.xz"
-      sha256 "d3dd9af1c846b2da5b57af98cf92da903ce2096b99c0a7658dd2935f426d8e9b"
+      url "https://github.com/catancs/spendwall/releases/download/v0.1.2/spendwall-daemon-x86_64-apple-darwin.tar.xz"
+      sha256 "7f1e867e96ac75d8c48f07883093b7d252ad4c12848d7710857ced30bb777685"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/catancs/spendwall/releases/download/v0.1.1/spendwall-daemon-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "868c5e67d6ed60f8667b73eacc07d3b91ea8240122a11c7c1e728a15d3d1c80f"
+      url "https://github.com/catancs/spendwall/releases/download/v0.1.2/spendwall-daemon-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "f9c3f2a03b695394c41118bbbcec4b43dd1b2c6a6f5088c4116217f65e971aa2"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/catancs/spendwall/releases/download/v0.1.1/spendwall-daemon-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "42fa8bd403fae76cc8b23252c54992692826d28022828a84e3e246f5044a6fb6"
+      url "https://github.com/catancs/spendwall/releases/download/v0.1.2/spendwall-daemon-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "1cf3b286605c6354285d20ce25523fc7d4470333c750d521656a0f706a595c93"
     end
   end
   license "Apache-2.0"
@@ -47,10 +47,18 @@ class SpendwallDaemon < Formula
   end
 
   def install
-    bin.install "spendwall-daemon" if OS.mac? && Hardware::CPU.arm?
-    bin.install "spendwall-daemon" if OS.mac? && Hardware::CPU.intel?
-    bin.install "spendwall-daemon" if OS.linux? && Hardware::CPU.arm?
-    bin.install "spendwall-daemon" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "spendwall-daemon"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "spendwall-daemon"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "spendwall-daemon"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "spendwall-daemon"
+    end
 
     install_binary_aliases!
 
